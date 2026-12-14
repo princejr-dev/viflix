@@ -56,7 +56,7 @@ export default function Landing() {
       </div>
 
       {/* Navbar */}
-      <header className="relative z-10 mx-auto flex w-full max-w-7xl items-center justify-between px-6 py-6 lg:px-10">
+      <header className="relative z-10 mx-auto flex w-full max-w-7xl items-center justify-between gap-4 px-4 py-5 sm:px-6 sm:py-6 lg:px-10">
         <Link to="/" className="group flex items-center gap-2">
           <span className="text-[30px] font-['Bebas_Neue'] tracking-[0.13em] text-[#d65353]">
             VIFLIX
@@ -64,25 +64,27 @@ export default function Landing() {
           <span className="mt-1 h-1.5 w-1.5 rounded-full bg-[#c74545]" />
         </Link>
 
-        <nav className="flex items-center gap-3 sm:gap-7">
+        <nav className="flex shrink-0 items-center gap-3 sm:gap-7">
           <Link
             to="/home"
             className="hidden text-sm text-gray-400 transition hover:text-white sm:block"
           >
             Catalogue
           </Link>
+
           <Link
             to="/login"
-            className="text-sm font-medium text-gray-300 transition hover:text-white"
+            className="whitespace-nowrap text-xs font-medium text-gray-300 transition hover:text-white sm:text-sm"
           >
             Se connecter
           </Link>
+
           <Link
             to="/login"
-            className="group flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-[#111116] transition hover:bg-gray-200"
+            className="group flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-white px-3 py-2 text-[11px] font-semibold text-[#111116] transition hover:bg-gray-200 sm:gap-2 sm:px-5 sm:py-2.5 sm:text-sm"
           >
             Créer un compte
-            <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+            <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1 sm:h-4 sm:w-4" />
           </Link>
         </nav>
       </header>
