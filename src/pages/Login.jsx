@@ -42,11 +42,10 @@ export default function Login() {
 
   return (
     <div className="relative flex min-h-screen flex-col overflow-hidden bg-[#09090d] text-white selection:bg-[#c74545] selection:text-white">
-      {/* Background */}
+      {/* Background optimisé mobile (zéro blur GPU) */}
       <div className="pointer-events-none fixed inset-0">
-        <div className="absolute -left-40 top-1/4 h-125 w-125 rounded-full bg-[#c74545]/8 blur-[140px]" />
-        <div className="absolute -right-40 bottom-0 h-125 w-125 rounded-full bg-[#7f2424]/[0.07] blur-[140px]" />
-        <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.018)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.018)_1px,transparent_1px)] bg-size-[64px_64px] opacity-20" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_25%,rgba(199,69,69,0.12),transparent_55%),radial-gradient(circle_at_85%_85%,rgba(127,36,36,0.10),transparent_50%)]" />
+        <div className="hidden sm:block absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.018)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.018)_1px,transparent_1px)] bg-size-[64px_64px] opacity-20" />
       </div>
 
       {/* Header */}
@@ -69,8 +68,8 @@ export default function Login() {
 
       {/* Login card */}
       <main className="relative z-10 flex flex-1 items-center justify-center px-5 py-10 sm:px-8">
-        <div className="w-full max-w-">
-          <div className="rounded-[26px] border border-white/9 bg-[#14141b]/95 p-7 shadow-[0_25px_100px_rgba(0,0,0,0.45)] backdrop-blur-xl sm:p-10">
+        <div className="w-full max-w-107.5">
+          <div className="rounded-[26px] border border-white/9 bg-[#14141b] p-7 shadow-2xl sm:p-10">
             {/* Heading */}
             <div className="mb-9 text-center">
               <div className="mx-auto mb-6 flex h-14 w-14 items-center justify-center rounded-2xl border border-[#c74545]/20 bg-[#c74545]/9 shadow-[0_0_35px_rgba(199,69,69,0.08)]">

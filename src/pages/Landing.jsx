@@ -48,11 +48,11 @@ export default function Landing() {
 
   return (
     <div className="min-h-screen overflow-hidden bg-[#09090d] text-white selection:bg-[#c74545] selection:text-white">
-      {/* Background */}
+      {/* Background optimisé mobile (zéro blur GPU) */}
       <div className="pointer-events-none fixed inset-0">
-        <div className="absolute -top-60 left-1/2 h-150 w-225 -translate-x-1/2 rounded-full bg-[#c74545]/9 blur-[150px]" />
-        <div className="absolute -right-50 top-[45%] h-112.5 w-112.5 rounded-full bg-[#7f2424]/[0.07] blur-[130px]" />
-        <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.018)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.018)_1px,transparent_1px)] bg-size-[72px_72px] opacity-30" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_50%_at_50%_-10%,rgba(199,69,69,0.14),transparent)]" />
+        <div className="hidden sm:block absolute -right-50 top-[45%] h-112.5 w-112.5 rounded-full bg-[#7f2424]/[0.07] blur-[130px]" />
+        <div className="hidden sm:block absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.018)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.018)_1px,transparent_1px)] bg-size-[72px_72px] opacity-30" />
       </div>
 
       {/* Navbar */}
@@ -156,9 +156,9 @@ export default function Landing() {
 
           {/* Visual library preview */}
           <div className="relative mx-auto w-full max-w-132.5 lg:ml-auto">
-            <div className="absolute -inset-8 rounded-full bg-[#c74545]/10 blur-[90px]" />
+            <div className="hidden sm:block absolute -inset-8 rounded-full bg-[#c74545]/10 blur-[90px]" />
 
-            <div className="relative rotate-1 rounded-[26px] border border-white/12 bg-[#15151c]/95 p-4 shadow-[0_35px_100px_rgba(0,0,0,0.55)] backdrop-blur-xl sm:p-6">
+            <div className="relative sm:rotate-1 rounded-[26px] border border-white/12 bg-[#15151c] p-4 shadow-2xl sm:p-6">
               <div className="flex items-center justify-between border-b border-white/[0.07] pb-5">
                 <div>
                   <div className="flex items-center gap-2">
@@ -315,7 +315,7 @@ export default function Landing() {
 
         {/* Final CTA */}
         <section className="relative overflow-hidden px-6 py-24">
-          <div className="absolute left-1/2 top-1/2 h-87.5 w-150 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#c74545]/9 blur-[110px]" />
+          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(199,69,69,0.12),transparent_65%)]" />
           <div className="relative mx-auto max-w-3xl text-center">
             <p className="text-[10px] font-semibold uppercase tracking-[0.25em] text-[#d65353]">
               Bienvenue dans ton univers
