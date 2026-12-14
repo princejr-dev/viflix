@@ -44,9 +44,9 @@ export default function Login() {
     <div className="relative flex min-h-screen flex-col overflow-hidden bg-[#09090d] text-white selection:bg-[#c74545] selection:text-white">
       {/* Background */}
       <div className="pointer-events-none fixed inset-0">
-        <div className="absolute -left-40 top-1/4 h-[500px] w-[500px] rounded-full bg-[#c74545]/[0.08] blur-[140px]" />
-        <div className="absolute -right-40 bottom-0 h-[500px] w-[500px] rounded-full bg-[#7f2424]/[0.07] blur-[140px]" />
-        <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.018)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.018)_1px,transparent_1px)] bg-[size:64px_64px] opacity-20" />
+        <div className="absolute -left-40 top-1/4 h-125 w-125 rounded-full bg-[#c74545]/8 blur-[140px]" />
+        <div className="absolute -right-40 bottom-0 h-125 w-125 rounded-full bg-[#7f2424]/[0.07] blur-[140px]" />
+        <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.018)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.018)_1px,transparent_1px)] bg-size-[64px_64px] opacity-20" />
       </div>
 
       {/* Header */}
@@ -69,11 +69,11 @@ export default function Login() {
 
       {/* Login card */}
       <main className="relative z-10 flex flex-1 items-center justify-center px-5 py-10 sm:px-8">
-        <div className="w-full max-w-[430px]">
-          <div className="rounded-[26px] border border-white/[0.09] bg-[#14141b]/95 p-7 shadow-[0_25px_100px_rgba(0,0,0,0.45)] backdrop-blur-xl sm:p-10">
+        <div className="w-full max-w-">
+          <div className="rounded-[26px] border border-white/9 bg-[#14141b]/95 p-7 shadow-[0_25px_100px_rgba(0,0,0,0.45)] backdrop-blur-xl sm:p-10">
             {/* Heading */}
             <div className="mb-9 text-center">
-              <div className="mx-auto mb-6 flex h-14 w-14 items-center justify-center rounded-2xl border border-[#c74545]/20 bg-[#c74545]/[0.09] shadow-[0_0_35px_rgba(199,69,69,0.08)]">
+              <div className="mx-auto mb-6 flex h-14 w-14 items-center justify-center rounded-2xl border border-[#c74545]/20 bg-[#c74545]/9 shadow-[0_0_35px_rgba(199,69,69,0.08)]">
                 <Clapperboard className="h-6 w-6 text-[#d65353]" />
               </div>
 
@@ -100,7 +100,7 @@ export default function Login() {
               {errorMsg && (
                 <div
                   role="alert"
-                  className="mb-5 rounded-xl border border-rose-500/25 bg-rose-500/[0.08] p-4 text-xs leading-6 text-rose-300"
+                  className="mb-5 rounded-xl border border-rose-500/25 bg-rose-500/8 p-4 text-xs leading-6 text-rose-300"
                 >
                   {errorMsg}
                 </div>
@@ -147,11 +147,11 @@ export default function Login() {
               </button>
 
               <div className="my-7 flex items-center gap-4">
-                <div className="h-px flex-1 bg-white/[0.08]" />
+                <div className="h-px flex-1 bg-white/8" />
                 <span className="text-[10px] uppercase tracking-wider text-gray-600">
                   Connexion sécurisée
                 </span>
-                <div className="h-px flex-1 bg-white/[0.08]" />
+                <div className="h-px flex-1 bg-white/8" />
               </div>
 
               {/* Benefits */}
@@ -177,7 +177,7 @@ export default function Login() {
 
                   return (
                     <div key={item.title} className="flex items-start gap-3">
-                      <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white/[0.045]">
+                      <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white/4.5">
                         <Icon className="h-4 w-4 text-[#d65353]" />
                       </div>
                       <div>
@@ -210,7 +210,7 @@ export default function Login() {
             </div>
 
             {/* Card footer */}
-            <div className="mt-8 flex items-center justify-center gap-1.5 border-t border-white/[0.06] pt-5 text-[10px] text-gray-600">
+            <div className="mt-8 flex items-center justify-center gap-1.5 border-t border-white/6 pt-5 text-[10px] text-gray-600">
               <Star className="h-3 w-3 text-[#c74545]" />
               Ton univers K-Drama, à ta façon.
             </div>

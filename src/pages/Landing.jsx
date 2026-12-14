@@ -50,9 +50,9 @@ export default function Landing() {
     <div className="min-h-screen overflow-hidden bg-[#09090d] text-white selection:bg-[#c74545] selection:text-white">
       {/* Background */}
       <div className="pointer-events-none fixed inset-0">
-        <div className="absolute -top-60 left-1/2 h-[600px] w-[900px] -translate-x-1/2 rounded-full bg-[#c74545]/[0.09] blur-[150px]" />
-        <div className="absolute right-[-200px] top-[45%] h-[450px] w-[450px] rounded-full bg-[#7f2424]/[0.07] blur-[130px]" />
-        <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.018)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.018)_1px,transparent_1px)] bg-[size:72px_72px] opacity-30" />
+        <div className="absolute -top-60 left-1/2 h-150 w-225 -translate-x-1/2 rounded-full bg-[#c74545]/9 blur-[150px]" />
+        <div className="absolute -right-50 top-[45%] h-112.5 w-112.5 rounded-full bg-[#7f2424]/[0.07] blur-[130px]" />
+        <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.018)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.018)_1px,transparent_1px)] bg-size-[72px_72px] opacity-30" />
       </div>
 
       {/* Navbar */}
@@ -106,7 +106,7 @@ export default function Landing() {
               mérite sa{" "}
               <span className="relative inline-block text-[#d65353]">
                 mémoire.
-                <span className="absolute -bottom-1 left-0 h-[3px] w-full bg-gradient-to-r from-[#c74545] to-transparent opacity-70" />
+                <span className="absolute -bottom-1 left-0 h-0.75 w-full bg-linear-to-r from-[#c74545] to-transparent opacity-70" />
               </span>
             </h1>
 
@@ -155,10 +155,10 @@ export default function Landing() {
           </div>
 
           {/* Visual library preview */}
-          <div className="relative mx-auto w-full max-w-[530px] lg:ml-auto">
-            <div className="absolute -inset-8 rounded-full bg-[#c74545]/[0.10] blur-[90px]" />
+          <div className="relative mx-auto w-full max-w-132.5 lg:ml-auto">
+            <div className="absolute -inset-8 rounded-full bg-[#c74545]/10 blur-[90px]" />
 
-            <div className="relative rotate-[1deg] rounded-[26px] border border-white/[0.12] bg-[#15151c]/95 p-4 shadow-[0_35px_100px_rgba(0,0,0,0.55)] backdrop-blur-xl sm:p-6">
+            <div className="relative rotate-1 rounded-[26px] border border-white/12 bg-[#15151c]/95 p-4 shadow-[0_35px_100px_rgba(0,0,0,0.55)] backdrop-blur-xl sm:p-6">
               <div className="flex items-center justify-between border-b border-white/[0.07] pb-5">
                 <div>
                   <div className="flex items-center gap-2">
@@ -171,7 +171,7 @@ export default function Landing() {
                     Ma bibliothèque
                   </h2>
                 </div>
-                <div className="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-white/[0.04]">
+                <div className="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-white/4">
                   <Plus className="h-4 w-4 text-gray-300" />
                 </div>
               </div>
@@ -184,7 +184,7 @@ export default function Landing() {
                 ].map((item) => (
                   <div
                     key={item.label}
-                    className="rounded-xl border border-white/[0.07] bg-white/[0.025] p-3.5 sm:p-4"
+                    className="rounded-xl border border-white/[0.07] bg-white/2.5 p-3.5 sm:p-4"
                   >
                     <p className={`text-2xl font-semibold ${item.color}`}>
                       {item.value}
@@ -205,7 +205,7 @@ export default function Landing() {
 
               <div className="mt-3 space-y-3">
                 <div className="group flex items-center gap-3 rounded-xl border border-white/[0.07] bg-[#0e0e13] p-3 transition hover:border-white/15">
-                  <div className="flex h-[68px] w-[54px] shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-[#572b39] via-[#321d2b] to-[#17151d]">
+                  <div className="flex h-17 w-13.5 shrink-0 items-center justify-center rounded-lg bg-linear-to-br from-[#572b39] via-[#321d2b] to-[#17151d]">
                     <Play className="h-5 w-5 text-white/70" />
                   </div>
                   <div className="min-w-0 flex-1">
@@ -220,14 +220,14 @@ export default function Landing() {
                     <p className="mt-1 text-[11px] text-gray-500">
                       Épisode 12 sur 16
                     </p>
-                    <div className="mt-3 h-1 w-full overflow-hidden rounded-full bg-white/[0.08]">
+                    <div className="mt-3 h-1 w-full overflow-hidden rounded-full bg-white/8">
                       <div className="h-full w-3/4 rounded-full bg-[#c74545]" />
                     </div>
                   </div>
                 </div>
 
                 <div className="flex items-center gap-3 rounded-xl border border-white/[0.07] bg-[#0e0e13] p-3">
-                  <div className="flex h-[68px] w-[54px] shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-[#394b57] via-[#26353d] to-[#171a20]">
+                  <div className="flex h-17 w-13.5 shrink-0 items-center justify-center rounded-lg bg-linear-to-br from-[#394b57] via-[#26353d] to-[#171a20]">
                     <Tv className="h-5 w-5 text-white/70" />
                   </div>
                   <div className="min-w-0 flex-1">
@@ -292,9 +292,9 @@ export default function Landing() {
                 return (
                   <div
                     key={feature.title}
-                    className="group rounded-2xl border border-white/[0.07] bg-white/[0.02] p-7 transition duration-300 hover:-translate-y-1 hover:border-[#c74545]/30 hover:bg-white/[0.04]"
+                    className="group rounded-2xl border border-white/[0.07] bg-white/2.5 p-7 transition duration-300 hover:-translate-y-1 hover:border-[#c74545]/30 hover:bg-white/4"
                   >
-                    <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#c74545]/20 bg-[#c74545]/[0.08]">
+                    <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#c74545]/20 bg-[#c74545]/8">
                       <Icon className="h-5 w-5 text-[#d65353]" />
                     </div>
                     <p className="mt-7 text-xs font-semibold text-gray-600">
@@ -315,7 +315,7 @@ export default function Landing() {
 
         {/* Final CTA */}
         <section className="relative overflow-hidden px-6 py-24">
-          <div className="absolute left-1/2 top-1/2 h-[350px] w-[600px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#c74545]/[0.09] blur-[110px]" />
+          <div className="absolute left-1/2 top-1/2 h-87.5 w-150 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#c74545]/9 blur-[110px]" />
           <div className="relative mx-auto max-w-3xl text-center">
             <p className="text-[10px] font-semibold uppercase tracking-[0.25em] text-[#d65353]">
               Bienvenue dans ton univers

@@ -239,7 +239,7 @@ export default function DramaDetail() {
   return (
     <div className="min-h-screen bg-[#09090d] text-white font-sans relative overflow-x-hidden">
       {/* Bannière cinématographique */}
-      <div className="absolute top-0 left-0 w-full h-[540px] md:h-[620px] overflow-hidden pointer-events-none">
+      <div className="absolute top-0 left-0 w-full h-135 md:h-155 overflow-hidden pointer-events-none">
         {drama.backdrop_path ? (
           <img
             src={`https://image.tmdb.org/t/p/original${drama.backdrop_path}`}
@@ -250,8 +250,8 @@ export default function DramaDetail() {
           <div className="w-full h-full bg-[#111116]" />
         )}
 
-        <div className="absolute inset-0 bg-gradient-to-b from-[#09090d]/40 via-[#09090d]/50 to-[#09090d]" />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#09090d]/80 via-transparent to-[#09090d]/60" />
+        <div className="absolute inset-0 bg-linear-to-b from-[#09090d]/40 via-[#09090d]/50 to-[#09090d]" />
+        <div className="absolute inset-0 bg-linear-to-r from-[#09090d]/80 via-transparent to-[#09090d]/60" />
       </div>
 
       {/* Navigation */}
@@ -278,7 +278,7 @@ export default function DramaDetail() {
                   className="w-full h-auto object-cover"
                 />
               ) : (
-                <div className="aspect-[2/3] flex items-center justify-center text-gray-600 text-sm">
+                <div className="aspect-2/3 flex items-center justify-center text-gray-600 text-sm">
                   Aucun poster
                 </div>
               )}
@@ -291,7 +291,7 @@ export default function DramaDetail() {
               className={`w-full mt-4 flex items-center justify-center gap-2.5 py-3 rounded-xl border text-sm font-semibold transition ${
                 entry?.isFavorite
                   ? "bg-rose-500/10 border-rose-500/30 text-rose-400"
-                  : "bg-white/[0.04] border-white/10 text-gray-300 hover:bg-white/[0.08] hover:border-white/20"
+                  : "bg-white/4 border-white/10 text-gray-300 hover:bg-white/8 hover:border-white/20"
               }`}
             >
               <Heart
@@ -337,19 +337,19 @@ export default function DramaDetail() {
                 10
               </div>
 
-              <div className="flex items-center gap-2 bg-white/[0.04] border border-white/10 text-gray-300 px-3.5 py-2 rounded-lg text-xs">
+              <div className="flex items-center gap-2 bg-white/4 border border-white/10 text-gray-300 px-3.5 py-2 rounded-lg text-xs">
                 <Calendar className="w-3.5 h-3.5 text-gray-500" />
                 {drama.first_air_date
                   ? drama.first_air_date.substring(0, 4)
                   : "N/A"}
               </div>
 
-              <div className="flex items-center gap-2 bg-white/[0.04] border border-white/10 text-gray-300 px-3.5 py-2 rounded-lg text-xs">
+              <div className="flex items-center gap-2 bg-white/4 border border-white/10 text-gray-300 px-3.5 py-2 rounded-lg text-xs">
                 <Tv className="w-3.5 h-3.5 text-gray-500" />
                 {drama.number_of_episodes || "?"} épisodes
               </div>
 
-              <div className="flex items-center gap-2 bg-white/[0.04] border border-white/10 text-gray-300 px-3.5 py-2 rounded-lg text-xs">
+              <div className="flex items-center gap-2 bg-white/4 border border-white/10 text-gray-300 px-3.5 py-2 rounded-lg text-xs">
                 <Clapperboard className="w-3.5 h-3.5 text-gray-500" />
                 {drama.number_of_seasons || 1} saison
                 {drama.number_of_seasons > 1 ? "s" : ""}
@@ -362,7 +362,7 @@ export default function DramaDetail() {
                 {drama.genres.map((genre) => (
                   <span
                     key={genre.id}
-                    className="bg-white/[0.04] border border-white/10 text-gray-400 text-xs px-3.5 py-2 rounded-lg"
+                    className="bg-white/4 border border-white/10 text-gray-400 text-xs px-3.5 py-2 rounded-lg"
                   >
                     {genre.name}
                   </span>
@@ -384,7 +384,7 @@ export default function DramaDetail() {
         </section>
 
         {/* Séparateur */}
-        <div className="h-px bg-gradient-to-r from-transparent via-white/10 to-transparent my-12 md:my-16" />
+        <div className="h-px bg-linear-to-r from-transparent via-white/10 to-transparent my-12 md:my-16" />
 
         {/* Espace de suivi personnel */}
         <section className="max-w-4xl mx-auto">
@@ -417,7 +417,7 @@ export default function DramaDetail() {
             )}
           </div>
 
-          <div className="bg-[#111116]/90 border border-white/[0.08] rounded-2xl sm:rounded-3xl p-5 sm:p-7 shadow-2xl shadow-black/20 space-y-8">
+          <div className="bg-[#111116]/90 border border-white/8 rounded-2xl sm:rounded-3xl p-5 sm:p-7 shadow-2xl shadow-black/20 space-y-8">
             {/* Statut */}
             <div>
               <label className="block text-xs font-semibold text-gray-300 mb-4">
@@ -436,7 +436,7 @@ export default function DramaDetail() {
                       className={`px-4 py-2.5 rounded-xl border text-xs font-semibold transition ${
                         isActive
                           ? `${cfg.color} ring-1 ring-[#c74545]/40`
-                          : "bg-[#0b0b10] border-white/[0.08] text-gray-500 hover:text-white hover:border-white/20"
+                          : "bg-[#0b0b10] border-white/8 text-gray-500 hover:text-white hover:border-white/20"
                       }`}
                     >
                       {cfg.label}
@@ -446,7 +446,7 @@ export default function DramaDetail() {
               </div>
             </div>
 
-            <div className="h-px bg-white/[0.07]" />
+            <div className="h-px bg-white/7" />
 
             {/* Progression */}
             <div>

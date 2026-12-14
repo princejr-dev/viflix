@@ -16,9 +16,9 @@ export default function DramaCard({ movie, libraryEntry, onQuickAdd }) {
       : 0;
 
   return (
-    <div className="group relative flex flex-col overflow-hidden rounded-2xl border border-white/[0.07] bg-[#111116] transition-all duration-300 hover:-translate-y-1 hover:border-white/[0.15] hover:shadow-[0_12px_35px_rgba(0,0,0,0.35)]">
+    <div className="group relative flex flex-col overflow-hidden rounded-2xl border border-white/[0.07] bg-[#111116] transition-all duration-300 hover:-translate-y-1 hover:border-white/15 hover:shadow-[0_12px_35px_rgba(0,0,0,0.35)]">
       {/* Poster */}
-      <div className="relative aspect-[2/3] w-full overflow-hidden bg-[#17171d]">
+      <div className="relative aspect-2/3 w-full overflow-hidden bg-[#17171d]">
         <Link to={`/drama/${dramaId}`} className="block h-full w-full">
           {movie.poster_path ? (
             <img
@@ -33,8 +33,8 @@ export default function DramaCard({ movie, libraryEntry, onQuickAdd }) {
             </div>
           )}
 
-          <div className="absolute inset-0 bg-gradient-to-t from-[#09090d] via-transparent to-black/20 opacity-90 transition-opacity duration-300 group-hover:opacity-100" />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent" />
+          <div className="absolute inset-0 bg-linear-to-t from-[#09090d] via-transparent to-black/20 opacity-90 transition-opacity duration-300 group-hover:opacity-100" />
+          <div className="absolute inset-0 bg-linear-to-t from-black/30 via-transparent to-transparent" />
         </Link>
 
         {/* Favori */}
@@ -69,13 +69,13 @@ export default function DramaCard({ movie, libraryEntry, onQuickAdd }) {
 
         {/* Note TMDB et progression */}
         <div className="pointer-events-none absolute bottom-3 left-3 right-3 flex items-center justify-between">
-          <span className="flex items-center gap-1.5 rounded-lg border border-white/[0.08] bg-black/65 px-2.5 py-1.5 text-[11px] font-semibold text-amber-400 backdrop-blur-md">
+          <span className="flex items-center gap-1.5 rounded-lg border border-white/8 bg-black/65 px-2.5 py-1.5 text-[11px] font-semibold text-amber-400 backdrop-blur-md">
             <Star className="h-3 w-3 fill-amber-400" />
             {movie.vote_average ? Number(movie.vote_average).toFixed(1) : "N/A"}
           </span>
 
           {libraryEntry && (
-            <span className="rounded-lg border border-white/[0.08] bg-black/65 px-2.5 py-1.5 text-[10px] font-medium text-gray-200 backdrop-blur-md">
+            <span className="rounded-lg border border-white/8 bg-black/65 px-2.5 py-1.5 text-[10px] font-medium text-gray-200 backdrop-blur-md">
               Ep. {currentEp}
               {totalEp ? `/${totalEp}` : ""}
             </span>
@@ -84,7 +84,7 @@ export default function DramaCard({ movie, libraryEntry, onQuickAdd }) {
 
         {/* Progression */}
         {libraryEntry && progressPercent > 0 && (
-          <div className="absolute bottom-0 left-0 right-0 h-[3px] bg-white/10">
+          <div className="absolute bottom-0 left-0 right-0 h-0.75 bg-white/10">
             <div
               className="h-full bg-[#c74545] shadow-[0_0_10px_rgba(199,69,69,0.5)] transition-all duration-300"
               style={{ width: `${progressPercent}%` }}
@@ -102,7 +102,7 @@ export default function DramaCard({ movie, libraryEntry, onQuickAdd }) {
           {title}
         </h3>
 
-        <div className="mt-3 flex items-center justify-between gap-2 border-t border-white/[0.06] pt-2.5 text-[11px] text-gray-500">
+        <div className="mt-3 flex items-center justify-between gap-2 border-t border-white/6 pt-2.5 text-[11px] text-gray-500">
           <span>
             {movie.first_air_date
               ? movie.first_air_date.substring(0, 4)

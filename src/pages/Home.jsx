@@ -284,8 +284,8 @@ export default function Home() {
   return (
     <div className="min-h-screen bg-[#09090d] text-white font-sans flex">
       {/* ================= SIDEBAR DESKTOP (Fixe 256px) ================= */}
-      <aside className="hidden lg:flex lg:flex-col lg:w-64 lg:fixed lg:inset-y-0 bg-[#101015]/95 border-r border-white/[0.08] z-40">
-        <div className="px-6 py-6 border-b border-white/[0.08] flex items-center justify-between">
+      <aside className="hidden lg:flex lg:flex-col lg:w-64 lg:fixed lg:inset-y-0 bg-[#101015]/95 border-r border-white/8 z-40">
+        <div className="px-6 py-6 border-b border-white/8 flex items-center justify-between">
           <button
             onClick={() => {
               selectTab("all");
@@ -383,10 +383,10 @@ export default function Home() {
           </div>
         </nav>
 
-        <div className="p-4 border-t border-white/[0.08]">
+        <div className="p-4 border-t border-white/8">
           {!authLoading &&
             (user ? (
-              <div className="flex items-center justify-between gap-2 bg-[#09090d]/80 border border-white/[0.08] p-2.5 rounded-2xl">
+              <div className="flex items-center justify-between gap-2 bg-[#09090d]/80 border border-white/8 p-2.5 rounded-2xl">
                 <div className="flex items-center gap-2.5 min-w-0">
                   {user.photoURL ? (
                     <img
@@ -437,7 +437,7 @@ export default function Home() {
           </div>
         )}
 
-        <header className="sticky top-0 z-30 bg-[#09090d]/85 backdrop-blur-xl border-b border-white/[0.08] px-4 sm:px-8 py-4 flex items-center justify-between gap-4">
+        <header className="sticky top-0 z-30 bg-[#09090d]/85 backdrop-blur-xl border-b border-white/8 px-4 sm:px-8 py-4 flex items-center justify-between gap-4">
           <button
             onClick={() => selectTab("all")}
             className="lg:hidden text-2xl font-['Bebas_Neue'] tracking-widest text-[#c74545] uppercase shrink-0 cursor-pointer"
@@ -452,7 +452,7 @@ export default function Home() {
               placeholder="Rechercher un K-drama..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full bg-[#111116] border border-white/[0.08] text-white placeholder-gray-500 pl-10 pr-4 py-2 rounded-full text-sm focus:outline-none focus:border-[#c74545] focus:ring-2 focus:ring-[#c74545]/10 transition"
+              className="w-full bg-[#111116] border border-white/8 text-white placeholder-gray-500 pl-10 pr-4 py-2 rounded-full text-sm focus:outline-none focus:border-[#c74545] focus:ring-2 focus:ring-[#c74545]/10 transition"
             />
           </div>
 
@@ -471,7 +471,7 @@ export default function Home() {
                   <button
                     onClick={() => setIsLogoutModalOpen(true)}
                     title="Se déconnecter"
-                    className="p-2 bg-[#111116] border border-white/[0.08] rounded-full text-gray-300 cursor-pointer"
+                    className="p-2 bg-[#111116] border border-white/8 rounded-full text-gray-300 cursor-pointer"
                   >
                     <LogOut className="w-4 h-4" />
                   </button>
@@ -487,14 +487,14 @@ export default function Home() {
           </div>
         </header>
 
-        <main className="px-4 sm:px-8 py-6 max-w-[1600px] w-full mx-auto space-y-6">
+        <main className="px-4 sm:px-8 py-6 max-w-400 w-full mx-auto space-y-6">
           <section className="grid grid-cols-3 gap-3 sm:gap-4">
             <button
               onClick={() => selectTab("library")}
               className={`p-3.5 sm:p-4 rounded-2xl border text-left flex items-center justify-between transition-all duration-200 hover:-translate-y-0.5 cursor-pointer ${
                 activeTab === "library"
                   ? "bg-gray-800/90 border-[#c74545]"
-                  : "bg-[#111116]/80 border-white/[0.08] hover:border-white/[0.14]"
+                  : "bg-[#111116]/80 border-white/8 hover:border-white/[0.14]"
               }`}
             >
               <div>
@@ -513,7 +513,7 @@ export default function Home() {
               className={`p-3.5 sm:p-4 rounded-2xl border text-left flex items-center justify-between transition-all duration-200 hover:-translate-y-0.5 cursor-pointer ${
                 activeTab === "watching"
                   ? "bg-sky-950/30 border-sky-500"
-                  : "bg-[#111116]/80 border-white/[0.08] hover:border-white/[0.14]"
+                  : "bg-[#111116]/80 border-white/8 hover:border-white/[0.14]"
               }`}
             >
               <div>
@@ -530,7 +530,7 @@ export default function Home() {
               className={`p-3.5 sm:p-4 rounded-2xl border text-left flex items-center justify-between transition-all duration-200 hover:-translate-y-0.5 cursor-pointer ${
                 activeTab === "completed"
                   ? "bg-emerald-950/30 border-emerald-500"
-                  : "bg-[#111116]/80 border-white/[0.08] hover:border-white/[0.14]"
+                  : "bg-[#111116]/80 border-white/8 hover:border-white/[0.14]"
               }`}
             >
               <div>
@@ -549,7 +549,7 @@ export default function Home() {
               className={`px-3 py-1.5 rounded-xl text-xs font-semibold shrink-0 transition ${
                 activeTab === "all"
                   ? "bg-[#c74545] text-white"
-                  : "bg-[#111116] border border-white/[0.08] text-gray-400"
+                  : "bg-[#111116] border border-white/8 text-gray-400"
               }`}
             >
               Explorer
@@ -559,7 +559,7 @@ export default function Home() {
               className={`px-3 py-1.5 rounded-xl text-xs font-semibold shrink-0 transition ${
                 activeTab === "library"
                   ? "bg-[#c74545] text-white"
-                  : "bg-[#111116] border border-white/[0.08] text-gray-400"
+                  : "bg-[#111116] border border-white/8 text-gray-400"
               }`}
             >
               Tout ({countInLibrary})
@@ -571,7 +571,7 @@ export default function Home() {
                 className={`px-3 py-1.5 rounded-xl text-xs font-semibold shrink-0 transition ${
                   activeTab === key
                     ? "bg-[#c74545] text-white"
-                    : "bg-[#111116] border border-white/[0.08] text-gray-400"
+                    : "bg-[#111116] border border-white/8 text-gray-400"
                 }`}
               >
                 {cfg.label}
@@ -611,7 +611,7 @@ export default function Home() {
               })}
             </div>
           ) : (
-            <div className="text-center py-20 bg-[#111116]/50 border border-white/[0.08] rounded-3xl space-y-3">
+            <div className="text-center py-20 bg-[#111116]/50 border border-white/8 rounded-3xl space-y-3">
               <p className="text-gray-300 font-semibold">
                 Aucun drama dans cette vue
               </p>
@@ -625,7 +625,7 @@ export default function Home() {
       </div>
 
       {/* ================= BOTTOM BAR MOBILE (< lg) ================= */}
-      <nav className="lg:hidden fixed bottom-0 inset-x-0 bg-[#101015]/95 backdrop-blur-md border-t border-white/[0.08] z-40 flex items-center justify-around py-2.5 px-2">
+      <nav className="lg:hidden fixed bottom-0 inset-x-0 bg-[#101015]/95 backdrop-blur-md border-t border-white/8 z-40 flex items-center justify-around py-2.5 px-2">
         <button
           onClick={() => selectTab("all")}
           className={`flex flex-col items-center gap-1 text-[11px] font-semibold ${
@@ -670,15 +670,15 @@ export default function Home() {
       {/* ================= MODALE CONFIRMATION DÉCONNEXION ================= */}
       {isLogoutModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-md animate-in fade-in duration-200">
-          <div className="relative w-full max-w-[380px] overflow-hidden rounded-3xl border border-white/[0.09] bg-[#111116] shadow-[0_25px_80px_rgba(0,0,0,0.65)] animate-in zoom-in-95 duration-200">
+          <div className="relative w-full max-w-95 overflow-hidden rounded-3xl border border-white/9 bg-[#111116] shadow-[0_25px_80px_rgba(0,0,0,0.65)] animate-in zoom-in-95 duration-200">
             {/* Accent supérieur */}
-            <div className="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-[#c74545] to-transparent" />
+            <div className="absolute inset-x-0 top-0 h-0.5 bg-linear-to-r from-transparent via-[#c74545] to-transparent" />
 
             {/* Fermeture */}
             <button
               onClick={() => setIsLogoutModalOpen(false)}
               aria-label="Fermer"
-              className="absolute right-5 top-5 flex h-8 w-8 items-center justify-center rounded-full text-gray-500 transition hover:bg-white/[0.06] hover:text-white cursor-pointer"
+              className="absolute right-5 top-5 flex h-8 w-8 items-center justify-center rounded-full text-gray-500 transition hover:bg-white/6 hover:text-white cursor-pointer"
             >
               <X className="h-4 w-4" />
             </button>
@@ -702,7 +702,7 @@ export default function Home() {
               <div className="flex flex-col-reverse gap-2.5">
                 <button
                   onClick={() => setIsLogoutModalOpen(false)}
-                  className="w-full cursor-pointer rounded-xl border border-white/[0.08] bg-white/[0.03] px-4 py-3 text-sm font-medium text-gray-300 transition hover:border-white/[0.14] hover:bg-white/[0.07] hover:text-white"
+                  className="w-full cursor-pointer rounded-xl border border-white/8 bg-white/3 px-4 py-3 text-sm font-medium text-gray-300 transition hover:border-white/[0.14] hover:bg-white/[0.07] hover:text-white"
                 >
                   Annuler
                 </button>
@@ -722,7 +722,7 @@ export default function Home() {
       {/* ================= MODALE AJOUT TMDB ================= */}
       {isModalOpen && (
         <div className="fixed inset-0 bg-[#09090d]/80 backdrop-blur-sm flex items-center justify-center p-4 z-50">
-          <div className="bg-[#111116] border border-white/[0.08] rounded-2xl w-full max-w-lg p-6 shadow-2xl relative flex flex-col max-h-[80vh]">
+          <div className="bg-[#111116] border border-white/8 rounded-2xl w-full max-w-lg p-6 shadow-2xl relative flex flex-col max-h-[80vh]">
             <button
               onClick={() => {
                 setIsModalOpen(false);
@@ -747,7 +747,7 @@ export default function Home() {
                 if (!e.target.value.trim()) setModalResults([]);
               }}
               placeholder="Tape le nom du drama..."
-              className="w-full bg-[#09090d] border border-white/[0.08] rounded-xl px-4 py-2.5 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-[#c74545] mb-4"
+              className="w-full bg-[#09090d] border border-white/8 rounded-xl px-4 py-2.5 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-[#c74545] mb-4"
             />
 
             <div className="overflow-y-auto flex-1 space-y-2 pr-1">
@@ -769,7 +769,7 @@ export default function Home() {
                   return (
                     <div
                       key={item.id}
-                      className="flex items-center justify-between gap-3 p-3 bg-[#09090d]/60 border border-white/[0.08] rounded-xl hover:border-white/[0.14] transition"
+                      className="flex items-center justify-between gap-3 p-3 bg-[#09090d]/60 border border-white/8 rounded-xl hover:border-white/[0.14] transition"
                     >
                       <div className="flex items-center gap-3 min-w-0">
                         {item.poster_path ? (
