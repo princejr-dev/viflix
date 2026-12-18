@@ -99,7 +99,10 @@ export default function DramaDetail() {
   const [isLoading, setIsLoading] = useState(true);
 
   const entry = getDramaEntry(id);
+  const currentEpisode = entry?.currentEpisode ?? 0;
+  const [episodeDraft, setEpisodeDraft] = useState(null);
   const apiKey = import.meta.env.VITE_TMDB_API_KEY;
+  const [isHistoricalImport, setIsHistoricalImport] = useState(false);
 
   // Chargement des détails depuis TMDB
   useEffect(() => {
@@ -184,27 +187,34 @@ export default function DramaDetail() {
   }
 
   const maxEpisodes = drama.number_of_episodes || entry?.totalEpisodes || 999;
-  const currentEpisode = entry?.currentEpisode ?? 0;
 
   const handleStatusChange = (newStatus) => {
-    upsertDrama(drama, {
-      status: newStatus,
-      totalEpisodes: drama.number_of_episodes || null,
-    });
+    upsertDrama(
+      drama,
+      {
+        status: newStatus,
+        totalEpisodes: drama.number_of_episodes || null,
+      },
+      { skipActivityLog: isHistoricalImport },
+    );
   };
 
   const handleEpisodeChange = (nextEp) => {
     const clamped = Math.max(0, Math.min(maxEpisodes, Number(nextEp) || 0));
     const currentStatus = entry?.status || "watching";
 
-    upsertDrama(drama, {
-      status:
-        currentStatus === "plan_to_watch" && clamped > 0
-          ? "watching"
-          : currentStatus,
-      currentEpisode: clamped,
-      totalEpisodes: drama.number_of_episodes || null,
-    });
+    upsertDrama(
+      drama,
+      {
+        status:
+          currentStatus === "plan_to_watch" && clamped > 0
+            ? "watching"
+            : currentStatus,
+        currentEpisode: clamped,
+        totalEpisodes: drama.number_of_episodes || null,
+      },
+      { skipActivityLog: isHistoricalImport },
+    );
   };
 
   const handleToggleFavorite = () => {
@@ -216,12 +226,16 @@ export default function DramaDetail() {
   };
 
   const handleSavePersonalTracking = (rating, notes) => {
-    upsertDrama(drama, {
-      status: entry?.status || "plan_to_watch",
-      rating,
-      notes,
-      totalEpisodes: drama.number_of_episodes || null,
-    });
+    upsertDrama(
+      drama,
+      {
+        status: entry?.status || "plan_to_watch",
+        rating,
+        notes,
+        totalEpisodes: drama.number_of_episodes || null,
+      },
+      { skipActivityLog: isHistoricalImport },
+    );
   };
 
   const initialRatingStr =
@@ -242,7 +256,7 @@ export default function DramaDetail() {
       <div className="absolute top-0 left-0 w-full h-135 md:h-155 overflow-hidden pointer-events-none">
         {drama.backdrop_path ? (
           <img
-            src={`https://image.tmdb.org/t/p/original${drama.backdrop_path}`}
+            src={`https://image.tmdb.org/t/p/w1280${drama.backdrop_path}`}
             alt={drama.name}
             className="w-full h-full object-cover object-center opacity-45"
           />
@@ -444,6 +458,24 @@ export default function DramaDetail() {
                   );
                 })}
               </div>
+
+              <label className="mt-3 flex items-start gap-2.5 rounded-xl border border-white/8 bg-[#0b0b10] px-3.5 py-2.5 cursor-pointer hover:border-white/15 transition">
+                <input
+                  type="checkbox"
+                  checked={isHistoricalImport}
+                  onChange={(e) => setIsHistoricalImport(e.target.checked)}
+                  className="mt-0.5 h-4 w-4 rounded border-white/20 bg-transparent accent-[#c74545] cursor-pointer"
+                />
+                <div className="space-y-0.5">
+                  <span className="flex items-center gap-1.5 text-xs font-medium text-gray-200">
+                    Déjà vu par le passé ?
+                  </span>
+                  <p className="text-[11px] text-gray-500 leading-snug">
+                    Coche cette case si tu as déjà regardé ce drama avant de
+                    l'ajouter à ta bibliothèque.
+                  </p>
+                </div>
+              </label>
             </div>
 
             <div className="h-px bg-white/7" />
@@ -477,8 +509,19 @@ export default function DramaDetail() {
                       type="number"
                       min="0"
                       max={maxEpisodes}
-                      value={currentEpisode}
-                      onChange={(e) => handleEpisodeChange(e.target.value)}
+                      value={episodeDraft ?? String(currentEpisode)}
+                      onChange={(e) => setEpisodeDraft(e.target.value)}
+                      onBlur={() => {
+                        if (episodeDraft !== null) {
+                          handleEpisodeChange(episodeDraft);
+                          setEpisodeDraft(null);
+                        }
+                      }}
+                      onKeyDown={(e) => {
+                        if (e.key === "Enter") {
+                          e.currentTarget.blur();
+                        }
+                      }}
                       className="w-16 bg-transparent text-center font-bold text-white text-lg focus:outline-none"
                     />
 

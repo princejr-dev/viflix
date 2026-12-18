@@ -4,6 +4,7 @@ import {
   signInWithPopup,
   signInWithRedirect,
   signOut,
+  updateProfile,
 } from "firebase/auth";
 import { doc, getDoc, setDoc, serverTimestamp } from "firebase/firestore";
 import { auth, db, googleProvider } from "../config/firebase";
@@ -29,6 +30,17 @@ export function AuthProvider({ children }) {
               createdAt: serverTimestamp(),
               updatedAt: serverTimestamp(),
             });
+          } else {
+            // Si un pseudo personnalisé existe dans Firestore, on s'assure qu'il est reflété
+            const data = snap.data();
+            if (
+              data.displayName &&
+              data.displayName !== firebaseUser.displayName
+            ) {
+              setUser((prev) =>
+                prev ? { ...prev, displayName: data.displayName } : prev,
+              );
+            }
           }
         } catch (err) {
           console.error("Erreur profil Firestore :", err);
@@ -58,13 +70,37 @@ export function AuthProvider({ children }) {
     }
   };
 
+  const updateDisplayName = async (newName) => {
+    const trimmed = newName.trim();
+    if (!auth.currentUser || trimmed.length < 2) return;
+
+    const uid = auth.currentUser.uid;
+
+    // 1. Mise à jour dans Firebase Auth
+    await updateProfile(auth.currentUser, { displayName: trimmed });
+
+    // 2. Mise à jour dans Firestore (users/{uid})
+    const userRef = doc(db, "users", uid);
+    await setDoc(
+      userRef,
+      {
+        displayName: trimmed,
+        updatedAt: serverTimestamp(),
+      },
+      { merge: true },
+    );
+
+    // 3. Mise à jour immédiate de l'UI (sidebar, modale, cartes 9:16)
+    setUser((prev) => (prev ? { ...prev, displayName: trimmed } : prev));
+  };
+
   const logout = async () => {
     await signOut(auth);
   };
 
   return (
     <AuthContext.Provider
-      value={{ user, authLoading, loginWithGoogle, logout }}
+      value={{ user, authLoading, loginWithGoogle, logout, updateDisplayName }}
     >
       {children}
     </AuthContext.Provider>

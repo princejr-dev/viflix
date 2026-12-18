@@ -7,7 +7,6 @@ import {
   Plus,
   X,
   LogIn,
-  LogOut,
   Loader2,
   Compass,
   Library,
@@ -16,9 +15,16 @@ import {
   PauseCircle,
   XCircle,
   Search,
+  CalendarDays,
+  Menu,
+  Settings,
 } from "lucide-react";
 import DramaCard from "../components/DramaCard";
 import { useAuth, useLibrary, STATUS_CONFIG } from "../context/contexts";
+import ActivityCalendar from "../components/ActivityCalendar";
+import RewardsGallery from "../components/RewardsGallery";
+import ShareCardModal from "../components/ShareCardModal";
+import SettingsModal from "../components/SettingsModal";
 
 function getValidCachedDramas() {
   const cached = localStorage.getItem("viflix_cached_250_v2");
@@ -48,6 +54,7 @@ const VALID_TABS = new Set([
   "all",
   "library",
   "favorites",
+  "progress",
   "plan_to_watch",
   "watching",
   "completed",
@@ -56,8 +63,9 @@ const VALID_TABS = new Set([
 ]);
 
 export default function Home() {
-  const { user, authLoading, logout } = useAuth();
-  const { libraryMap, libraryList, isMigrating, upsertDrama } = useLibrary();
+  const { user, authLoading, logout, updateDisplayName } = useAuth();
+  const { libraryMap, libraryList, activityDaysMap, isMigrating, upsertDrama } =
+    useLibrary();
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
 
@@ -90,6 +98,9 @@ export default function Home() {
 
   const apiKey = import.meta.env.VITE_TMDB_API_KEY;
 
+  const [selectedReward, setSelectedReward] = useState(null);
+  const [isSettingsModalOpen, setIsSettingsModalOpen] = useState(false);
+
   // Sauvegarde de la position de scroll propre à l'onglet actif
   useEffect(() => {
     const scrollKey = `viflix_scroll_pos_${activeTab}`;
@@ -120,6 +131,7 @@ export default function Home() {
       all: "K-drama découvertes - VIFLIX",
       library: "Ma bibliothèque - VIFLIX",
       favorites: "Mes favoris - VIFLIX",
+      progress: "Ma progression - VIFLIX",
       plan_to_watch: "À voir - VIFLIX",
       watching: "En cours - VIFLIX",
       completed: "Terminés - VIFLIX",
@@ -260,12 +272,6 @@ export default function Home() {
   });
 
   const countInLibrary = libraryList.length;
-  const countWatching = libraryList.filter(
-    (d) => d.status === "watching",
-  ).length;
-  const countCompleted = libraryList.filter(
-    (d) => d.status === "completed",
-  ).length;
   const countFavorites = libraryList.filter((d) => d.isFavorite).length;
 
   const sectionTitle = {
@@ -279,6 +285,7 @@ export default function Home() {
     completed: "Dramas terminés",
     paused: "En pause",
     dropped: "Abandonnés",
+    progress: "Ma progression - VIFLIX",
   }[activeTab];
 
   return (
@@ -295,9 +302,6 @@ export default function Home() {
           >
             VIFLIX
           </button>
-          <span className="text-[11px] font-bold bg-[#c74545]/15 text-[#c74545] border border-[#c74545]/30 px-2.5 py-0.5 rounded-full">
-            {countInLibrary}
-          </span>
         </div>
 
         <nav className="flex-1 px-4 py-6 space-y-6 overflow-y-auto">
@@ -349,6 +353,21 @@ export default function Home() {
               </span>
               <span className="text-xs opacity-80">{countFavorites}</span>
             </button>
+
+            <button
+              onClick={() => {
+                selectTab("progress");
+                setSearchQuery("");
+              }}
+              className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold transition-all duration-200 cursor-pointer ${
+                activeTab === "progress"
+                  ? "bg-[#c74545] text-white shadow-md shadow-[#c74545]/20"
+                  : "text-gray-400 hover:text-white hover:bg-gray-800/60"
+              }`}
+            >
+              <CalendarDays className="w-4 h-4" />
+              <span>Progression</span>
+            </button>
           </div>
 
           <div className="space-y-1">
@@ -386,7 +405,12 @@ export default function Home() {
         <div className="p-4 border-t border-white/8">
           {!authLoading &&
             (user ? (
-              <div className="flex items-center justify-between gap-2 bg-[#09090d]/80 border border-white/8 p-2.5 rounded-2xl">
+              <button
+                type="button"
+                onClick={() => setIsSettingsModalOpen(true)}
+                title="Ouvrir les paramètres"
+                className="w-full flex items-center justify-between gap-2 bg-[#09090d]/80 hover:bg-[#15151d] border border-white/8 hover:border-white/15 p-2.5 rounded-2xl transition cursor-pointer text-left"
+              >
                 <div className="flex items-center gap-2.5 min-w-0">
                   {user.photoURL ? (
                     <img
@@ -406,14 +430,8 @@ export default function Home() {
                     <p className="text-[10px] text-emerald-400">Cloud actif</p>
                   </div>
                 </div>
-                <button
-                  onClick={() => setIsLogoutModalOpen(true)}
-                  title="Se déconnecter"
-                  className="p-2 text-gray-400 hover:text-white rounded-xl hover:bg-gray-800 transition cursor-pointer"
-                >
-                  <LogOut className="w-4 h-4" />
-                </button>
-              </div>
+                <Settings className="w-4 h-4 text-gray-400 shrink-0 mr-1" />
+              </button>
             ) : (
               <Link
                 to="/login"
@@ -469,11 +487,12 @@ export default function Home() {
               {!authLoading &&
                 (user ? (
                   <button
-                    onClick={() => setIsLogoutModalOpen(true)}
-                    title="Se déconnecter"
-                    className="p-2 bg-[#111116] border border-white/8 rounded-full text-gray-300 cursor-pointer"
+                    type="button"
+                    onClick={() => setIsSettingsModalOpen(true)}
+                    aria-label="Ouvrir les paramètres"
+                    className="p-2 bg-[#111116] border border-white/8 rounded-full text-gray-300 hover:text-white cursor-pointer"
                   >
-                    <LogOut className="w-4 h-4" />
+                    <Menu className="w-4 h-4" />
                   </button>
                 ) : (
                   <Link
@@ -488,61 +507,6 @@ export default function Home() {
         </header>
 
         <main className="px-4 sm:px-8 py-6 max-w-400 w-full mx-auto space-y-6">
-          <section className="grid grid-cols-3 gap-3 sm:gap-4">
-            <button
-              onClick={() => selectTab("library")}
-              className={`p-3.5 sm:p-4 rounded-2xl border text-left flex items-center justify-between transition-all duration-200 hover:-translate-y-0.5 cursor-pointer ${
-                activeTab === "library"
-                  ? "bg-gray-800/90 border-[#c74545]"
-                  : "bg-[#111116]/80 border-white/8 hover:border-white/[0.14]"
-              }`}
-            >
-              <div>
-                <p className="text-[11px] sm:text-xs text-gray-400">
-                  Bibliothèque
-                </p>
-                <p className="text-xl sm:text-2xl font-extrabold text-white mt-0.5">
-                  {countInLibrary}
-                </p>
-              </div>
-              <Film className="w-5 h-5 text-gray-400 hidden sm:block" />
-            </button>
-
-            <button
-              onClick={() => selectTab("watching")}
-              className={`p-3.5 sm:p-4 rounded-2xl border text-left flex items-center justify-between transition-all duration-200 hover:-translate-y-0.5 cursor-pointer ${
-                activeTab === "watching"
-                  ? "bg-sky-950/30 border-sky-500"
-                  : "bg-[#111116]/80 border-white/8 hover:border-white/[0.14]"
-              }`}
-            >
-              <div>
-                <p className="text-[11px] sm:text-xs text-gray-400">En cours</p>
-                <p className="text-xl sm:text-2xl font-extrabold text-sky-400 mt-0.5">
-                  {countWatching}
-                </p>
-              </div>
-              <Tv className="w-5 h-5 text-sky-400 hidden sm:block" />
-            </button>
-
-            <button
-              onClick={() => selectTab("completed")}
-              className={`p-3.5 sm:p-4 rounded-2xl border text-left flex items-center justify-between transition-all duration-200 hover:-translate-y-0.5 cursor-pointer ${
-                activeTab === "completed"
-                  ? "bg-emerald-950/30 border-emerald-500"
-                  : "bg-[#111116]/80 border-white/8 hover:border-white/[0.14]"
-              }`}
-            >
-              <div>
-                <p className="text-[11px] sm:text-xs text-gray-400">Terminés</p>
-                <p className="text-xl sm:text-2xl font-extrabold text-emerald-400 mt-0.5">
-                  {countCompleted}
-                </p>
-              </div>
-              <CheckCircle2 className="w-5 h-5 text-emerald-400 hidden sm:block" />
-            </button>
-          </section>
-
           <div className="flex lg:hidden items-center gap-2 overflow-x-auto pb-1 no-scrollbar">
             <button
               onClick={() => selectTab("all")}
@@ -579,47 +543,68 @@ export default function Home() {
             ))}
           </div>
 
-          <div className="flex items-center justify-between">
-            <h2 className="text-lg sm:text-xl font-bold text-white">
-              {sectionTitle}
-            </h2>
-            <span className="text-xs text-gray-500 font-medium">
-              {filteredDramas.length} titre
-              {filteredDramas.length > 1 ? "s" : ""}
-            </span>
-          </div>
-
-          {isLoading ? (
-            <div className="flex flex-col items-center justify-center py-24 text-gray-400">
-              <div className="w-10 h-10 border-4 border-[#c74545] border-t-transparent rounded-full animate-spin mb-4" />
-              <p className="text-sm animate-pulse">Chargement des dramas...</p>
-            </div>
-          ) : filteredDramas.length > 0 ? (
-            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-5 gap-4 sm:gap-5">
-              {filteredDramas.map((drama) => {
-                const id = Number(drama.id || drama.tmdbId);
-                return (
-                  <DramaCard
-                    key={id}
-                    movie={drama}
-                    libraryEntry={libraryMap[id] || null}
-                    onQuickAdd={(m) =>
-                      upsertDrama(m, { status: "plan_to_watch" })
-                    }
-                  />
-                );
-              })}
+          {activeTab === "progress" && searchQuery.trim() === "" ? (
+            <div className="space-y-6">
+              <h2 className="text-lg sm:text-xl font-bold text-white">
+                {sectionTitle}
+              </h2>
+              <ActivityCalendar
+                activityDaysMap={activityDaysMap}
+                libraryList={libraryList}
+              />
+              <RewardsGallery
+                activityDaysMap={activityDaysMap}
+                libraryList={libraryList}
+                onSelectReward={setSelectedReward}
+              />
             </div>
           ) : (
-            <div className="text-center py-20 bg-[#111116]/50 border border-white/8 rounded-3xl space-y-3">
-              <p className="text-gray-300 font-semibold">
-                Aucun drama dans cette vue
-              </p>
-              <p className="text-xs text-gray-500 max-w-sm mx-auto">
-                Explore le catalogue ou clique sur le bouton Ajouter pour
-                enrichir ta bibliothèque.
-              </p>
-            </div>
+            <>
+              <div className="flex items-center justify-between">
+                <h2 className="text-lg sm:text-xl font-bold text-white">
+                  {sectionTitle}
+                </h2>
+                <span className="text-xs text-gray-500 font-medium">
+                  {filteredDramas.length} titre
+                  {filteredDramas.length > 1 ? "s" : ""}
+                </span>
+              </div>
+
+              {isLoading ? (
+                <div className="flex flex-col items-center justify-center py-24 text-gray-400">
+                  <div className="w-10 h-10 border-4 border-[#c74545] border-t-transparent rounded-full animate-spin mb-4" />
+                  <p className="text-sm animate-pulse">
+                    Chargement des dramas...
+                  </p>
+                </div>
+              ) : filteredDramas.length > 0 ? (
+                <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-5 gap-4 sm:gap-5">
+                  {filteredDramas.map((drama) => {
+                    const id = Number(drama.id || drama.tmdbId);
+                    return (
+                      <DramaCard
+                        key={id}
+                        movie={drama}
+                        libraryEntry={libraryMap[id] || null}
+                        onQuickAdd={(m) =>
+                          upsertDrama(m, { status: "plan_to_watch" })
+                        }
+                      />
+                    );
+                  })}
+                </div>
+              ) : (
+                <div className="text-center py-20 bg-[#111116]/50 border border-white/8 rounded-3xl space-y-3">
+                  <p className="text-gray-300 font-semibold">
+                    Aucun drama dans cette vue
+                  </p>
+                  <p className="text-xs text-gray-500 max-w-sm mx-auto">
+                    Explore le catalogue ou clique sur le bouton Ajouter pour
+                    enrichir ta bibliothèque.
+                  </p>
+                </div>
+              )}
+            </>
           )}
         </main>
       </div>
@@ -665,7 +650,28 @@ export default function Home() {
           <Heart className="w-5 h-5" />
           <span>Favoris</span>
         </button>
+
+        <button
+          onClick={() => {
+            selectTab("progress");
+            setSearchQuery("");
+          }}
+          className={`flex flex-col items-center gap-1 text-[11px] font-semibold ${
+            activeTab === "progress" ? "text-[#c74545]" : "text-gray-400"
+          }`}
+        >
+          <CalendarDays className="w-5 h-5" />
+          <span>Progrès</span>
+        </button>
       </nav>
+
+      {selectedReward && (
+        <ShareCardModal
+          objective={selectedReward}
+          userName={user?.displayName || ""}
+          onClose={() => setSelectedReward(null)}
+        />
+      )}
 
       {/* ================= MODALE CONFIRMATION DÉCONNEXION ================= */}
       {isLogoutModalOpen && (
@@ -717,6 +723,18 @@ export default function Home() {
             </div>
           </div>
         </div>
+      )}
+
+      {isSettingsModalOpen && user && (
+        <SettingsModal
+          user={user}
+          onClose={() => setIsSettingsModalOpen(false)}
+          onUpdateDisplayName={updateDisplayName}
+          onRequestLogout={() => {
+            setIsSettingsModalOpen(false);
+            setIsLogoutModalOpen(true);
+          }}
+        />
       )}
 
       {/* ================= MODALE AJOUT TMDB ================= */}
