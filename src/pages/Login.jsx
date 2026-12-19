@@ -18,6 +18,7 @@ import {
   isInAppBrowser,
   isAndroid,
   openInExternalBrowser,
+  copyCurrentUrl,
 } from "../utils/inAppBrowser";
 
 export default function Login() {
@@ -29,13 +30,16 @@ export default function Login() {
   const inApp = isInAppBrowser();
   const [copied, setCopied] = useState(false);
 
-  const handleOpenExternal = async () => {
-    const launched = openInExternalBrowser();
-    if (!launched) {
-      await navigator.clipboard.writeText(window.location.href);
+  const handleCopyLink = async () => {
+    const ok = await copyCurrentUrl();
+    if (ok) {
       setCopied(true);
       setTimeout(() => setCopied(false), 2500);
     }
+  };
+
+  const handleOpenExternal = () => {
+    openInExternalBrowser();
   };
 
   useEffect(() => {
@@ -125,31 +129,46 @@ export default function Login() {
                 <div className="rounded-2xl border border-[#c74545]/30 bg-[#c74545]/10 p-4 space-y-3 text-center">
                   <p className="text-xs text-gray-200 leading-relaxed">
                     Pour te connecter avec Google, ouvre Viflix dans ton
-                    navigateur habituel ({isAndroid() ? "Chrome" : "Safari"}).
+                    navigateur habituel. Tu peux aussi toucher les{" "}
+                    <span className="font-semibold text-white">
+                      trois points
+                    </span>{" "}
+                    en haut à droite puis{" "}
+                    <span className="font-semibold text-white">
+                      Ouvrir dans le navigateur
+                    </span>
+                    .
                   </p>
+
+                  {isAndroid() && (
+                    <button
+                      type="button"
+                      onClick={handleOpenExternal}
+                      className="w-full flex items-center justify-center gap-2 rounded-xl bg-[#c74545] hover:bg-[#b33a3a] px-4 py-3 text-sm font-semibold text-white transition cursor-pointer"
+                    >
+                      <ExternalLink className="w-4 h-4" />
+                      <span>Ouvrir dans le navigateur</span>
+                    </button>
+                  )}
 
                   <button
                     type="button"
-                    onClick={handleOpenExternal}
-                    className="w-full flex items-center justify-center gap-2 rounded-xl bg-[#c74545] hover:bg-[#b33a3a] px-4 py-3 text-sm font-semibold text-white transition cursor-pointer"
+                    onClick={handleCopyLink}
+                    className={`w-full flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-xs font-semibold transition cursor-pointer ${
+                      isAndroid()
+                        ? "border border-white/15 bg-white/5 hover:bg-white/10 text-gray-200"
+                        : "bg-[#c74545] hover:bg-[#b33a3a] text-white py-3 text-sm"
+                    }`}
                   >
                     {copied ? (
                       <>
-                        <Check className="w-4 h-4" />
-                        <span>Lien copié — colle-le dans Safari</span>
+                        <Check className="w-4 h-4 text-emerald-400" />
+                        <span>Lien copié</span>
                       </>
                     ) : (
                       <>
-                        {isAndroid() ? (
-                          <ExternalLink className="w-4 h-4" />
-                        ) : (
-                          <Copy className="w-4 h-4" />
-                        )}
-                        <span>
-                          {isAndroid()
-                            ? "Ouvrir dans Chrome"
-                            : "Copier le lien pour Safari"}
-                        </span>
+                        <Copy className="w-4 h-4" />
+                        <span>Copier le lien</span>
                       </>
                     )}
                   </button>
