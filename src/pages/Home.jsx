@@ -18,6 +18,7 @@ import {
   CalendarDays,
   Menu,
   Settings,
+  Sparkles,
 } from "lucide-react";
 import DramaCard from "../components/DramaCard";
 import { useAuth, useLibrary, STATUS_CONFIG } from "../context/contexts";
@@ -25,6 +26,7 @@ import ActivityCalendar from "../components/ActivityCalendar";
 import RewardsGallery from "../components/RewardsGallery";
 import ShareCardModal from "../components/ShareCardModal";
 import SettingsModal from "../components/SettingsModal";
+import SeojunAssistantModal from "../components/SeojunAssistantModal";
 
 function getValidCachedDramas() {
   const cached = localStorage.getItem("viflix_cached_250_v2");
@@ -100,6 +102,7 @@ export default function Home() {
 
   const [selectedReward, setSelectedReward] = useState(null);
   const [isSettingsModalOpen, setIsSettingsModalOpen] = useState(false);
+  const [isSeojunModalOpen, setIsSeojunModalOpen] = useState(false);
 
   // Sauvegarde de la position de scroll propre à l'onglet actif
   useEffect(() => {
@@ -476,6 +479,17 @@ export default function Home() {
 
           <div className="flex items-center gap-3 shrink-0">
             <button
+              type="button"
+              onClick={() =>
+                user ? setIsSeojunModalOpen(true) : navigate("/login")
+              }
+              aria-label="Ouvrir Seojun AI"
+              title="Ouvrir Seojun AI"
+              className="rounded-full border border-white/10 bg-[#111116] p-2 text-[#e66a6a] transition hover:border-[#c74545]/50 hover:bg-[#c74545]/10"
+            >
+              <Sparkles className="h-4 w-4" />
+            </button>
+            <button
               onClick={() => setIsModalOpen(true)}
               className="bg-[#c74545] hover:bg-[#b33a3a] text-white text-xs sm:text-sm font-semibold px-4 py-2 rounded-full flex items-center gap-2 transition shadow-md cursor-pointer"
             >
@@ -670,6 +684,26 @@ export default function Home() {
           objective={selectedReward}
           userName={user?.displayName || ""}
           onClose={() => setSelectedReward(null)}
+        />
+      )}
+
+      {isSeojunModalOpen && user && (
+        <SeojunAssistantModal
+          user={user}
+          libraryMap={libraryMap}
+          upsertDrama={upsertDrama}
+          onClose={() => setIsSeojunModalOpen(false)}
+          onResolveAmbiguous={(query) => {
+            setIsSeojunModalOpen(false);
+            setModalQuery(query);
+            setModalResults([]);
+            setIsModalOpen(true);
+          }}
+          onOpenDrama={(tmdbId) => {
+            setIsSeojunModalOpen(false);
+            navigate(`/drama/${tmdbId}`);
+          }}
+          onSelectTab={selectTab}
         />
       )}
 

@@ -74,11 +74,16 @@ VITE_FIREBASE_PROJECT_ID=
 VITE_FIREBASE_STORAGE_BUCKET=
 VITE_FIREBASE_MESSAGING_SENDER_ID=
 VITE_FIREBASE_APP_ID=
+VITE_SEOJUN_API_URL=
 ```
 
 Active également le fournisseur **Google** dans Firebase Authentication.
 
 Configure la clé API TMDB selon la variable utilisée dans le projet.
+`VITE_SEOJUN_API_URL` correspond à l'URL de base du backend Seojun (sans
+chemin d'endpoint). L'origine de VIFLIX doit également être autorisée dans la
+configuration CORS du backend. Aucun secret backend ou Firebase Admin ne doit
+être configuré dans le frontend.
 
 ### 4. Lancer le serveur de développement
 
