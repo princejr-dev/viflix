@@ -18,7 +18,7 @@ import {
   CalendarDays,
   Menu,
   Settings,
-  Sparkles,
+  WandSparkles,
 } from "lucide-react";
 import DramaCard from "../components/DramaCard";
 import { useAuth, useLibrary, STATUS_CONFIG } from "../context/contexts";
@@ -27,6 +27,7 @@ import RewardsGallery from "../components/RewardsGallery";
 import ShareCardModal from "../components/ShareCardModal";
 import SettingsModal from "../components/SettingsModal";
 import SeojunAssistantModal from "../components/SeojunAssistantModal";
+import QuickPickSection from "../components/QuickPickSection";
 
 function getValidCachedDramas() {
   const cached = localStorage.getItem("viflix_cached_250_v2");
@@ -487,7 +488,7 @@ export default function Home() {
               title="Ouvrir Seojun AI"
               className="rounded-full border border-white/10 bg-[#111116] p-2 text-[#e66a6a] transition hover:border-[#c74545]/50 hover:bg-[#c74545]/10"
             >
-              <Sparkles className="h-4 w-4" />
+              <WandSparkles className="h-4 w-4" />
             </button>
             <button
               onClick={() => setIsModalOpen(true)}
@@ -574,6 +575,19 @@ export default function Home() {
             </div>
           ) : (
             <>
+              {activeTab === "all" && searchQuery.trim() === "" && (
+                <QuickPickSection
+                  catalog={dramas}
+                  libraryMap={libraryMap}
+                  onOpenDrama={(dramaId) => navigate(`/drama/${dramaId}`)}
+                  onAddToPlanToWatch={(drama) =>
+                    upsertDrama(drama, {
+                      status: "plan_to_watch",
+                      skipActivityLog: true,
+                    })
+                  }
+                />
+              )}
               <div className="flex items-center justify-between">
                 <h2 className="text-lg sm:text-xl font-bold text-white">
                   {sectionTitle}
